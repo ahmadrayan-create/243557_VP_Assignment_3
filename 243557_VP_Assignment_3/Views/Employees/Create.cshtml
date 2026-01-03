@@ -1,0 +1,61 @@
+﻿@model _243557_VP_Assignment_3.Models.EmployeeModel
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-success text-white">
+            <h3><i class="fas fa-user-plus me-2"></i>Add New Employee Profile</h3>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                @* CRITICAL FIX: The IdentityUserId Dropdown *@
+                <div class="mb-4 p-3 bg-light border rounded">
+                    <label class="form-label fw-bold text-primary">Link to System Account</label>
+                    <select asp-for="IdentityUserId" class="form-select" asp-items="ViewBag.UserList" required>
+                        <option value="">-- Select Registered User --</option>
+                    </select>
+                    <small class="text-muted">Required: Select the login account this profile belongs to.</small>
+                    <span asp-validation-for="IdentityUserId" class="text-danger"></span>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label fw-bold"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter Full Name" required />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="CNIC" class="form-label fw-bold"></label>
+                        <input asp-for="CNIC" class="form-control" placeholder="12345-1234567-1" required />
+                        <span asp-validation-for="CNIC" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-bold"></label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="employee@technova.com" required />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Department" class="form-label fw-bold"></label>
+                        <input asp-for="Department" class="form-control" placeholder="e.g., IT, Sales" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Designation" class="form-label fw-bold"></label>
+                    <input asp-for="Designation" class="form-control" placeholder="e.g., Software Engineer" />
+                </div>
+
+                <div class="d-grid gap-2 d-md-block">
+                    <button type="submit" class="btn btn-success px-5">
+                        <i class="fas fa-save me-1"></i> Create Employee
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

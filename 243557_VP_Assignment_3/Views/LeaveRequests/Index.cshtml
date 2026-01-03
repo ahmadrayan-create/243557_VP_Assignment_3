@@ -1,0 +1,102 @@
+﻿@model IEnumerable<_243557_VP_Assignment_3.Models.LeaveModel>
+
+@{
+    ViewData["Title"] = "Leave History";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold"><i class="fas fa-calendar-alt me-2"></i>Leave History</h2>
+        @if (User.IsInRole("Employee"))
+        {
+            <a asp-action="Create" class="btn btn-primary shadow-sm">
+                <i class="fas fa-paper-plane me-1"></i> Apply for Leave
+            </a>
+        }
+    </div>
+
+    @* Requirement 3.4: Display Success/Error Messages *@
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <th>Employee</th>
+                        }
+                        <th>Type</th>
+                        <th>Dates</th>
+                        <th>Reason</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <td class="fw-bold">@item.Employee?.Name</td>
+                            }
+                            <td><span class="text-muted">@item.LeaveType</span></td>
+                            <td>
+                                <small class="d-block"><strong>From:</strong> @item.StartDate.ToShortDateString()</small>
+                                <small class="d-block"><strong>To:</strong> @item.EndDate.ToShortDateString()</small>
+                            </td>
+                            <td class="text-wrap" style="max-width: 250px;">@item.Reason</td>
+                            <td class="text-center">
+                                @* TechNova Requirement 2.3: Visual Highlighting *@
+                                @if (item.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                                }
+                                else if (item.Status == "Approved")
+                                {
+                                    <span class="badge bg-success px-3 py-2">Approved</span>
+                                }
+                                else if (item.Status == "Rejected")
+                                {
+                                    <span class="badge bg-danger px-3 py-2">Rejected</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @* ADMIN ACTIONS *@
+                                @if (User.IsInRole("Admin") && item.Status == "Pending")
+                                {
+                                    <div class="btn-group shadow-sm">
+                                        <a asp-action="Process" asp-route-id="@item.LeaveId" asp-route-status="Approved"
+                                           class="btn btn-sm btn-success">Approve</a>
+                                        <a asp-action="Process" asp-route-id="@item.LeaveId" asp-route-status="Rejected"
+                                           class="btn btn-sm btn-danger">Reject</a>
+                                    </div>
+                                }
+                                @* EMPLOYEE ACTIONS (Requirement 3.4) *@
+                                else if (User.IsInRole("Employee") && item.Status == "Pending")
+                                {
+                                    <div class="btn-group shadow-sm">
+                                        <a asp-action="Edit" asp-route-id="@item.LeaveId"
+                                           class="btn btn-sm btn-outline-warning">Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@item.LeaveId"
+                                           class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirm('Are you sure you want to cancel this request?')">Cancel</a>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">No Actions Available</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+﻿@model _243557_VP_Assignment_3.Models.EmployeeModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4><i class="fas fa-user"></i> Personal Profile</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="MyProfile" method="post">
+                <input type="hidden" asp-for="EmployeeId" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Full Name</label>
+                        <input asp-for="Name" class="form-control" readonly />
+                        <small class="text-muted">Name cannot be changed.</small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">CNIC (National ID)</label>
+                        <input asp-for="CNIC" class="form-control" readonly />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Email Address</label>
+                        <input asp-for="Email" class="form-control" readonly />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Department</label>
+                        <input asp-for="Department" class="form-control" placeholder="Enter Department" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Designation</label>
+                        <input asp-for="Designation" class="form-control" placeholder="Enter Job Title" />
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">Update Profile Information</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

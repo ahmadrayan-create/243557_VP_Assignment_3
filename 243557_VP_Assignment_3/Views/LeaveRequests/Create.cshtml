@@ -1,0 +1,87 @@
+﻿@model _243557_VP_Assignment_3.Models.LeaveModel
+
+@{
+    ViewData["Title"] = "Apply for Leave";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3><i class="fas fa-paper-plane me-2"></i>Submit Leave Request</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post" id="leaveForm">
+                        @* Display Server-side validation errors *@
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Type of Leave</label>
+                            <select asp-for="LeaveType" class="form-select" required>
+                                <option value="">-- Select Type --</option>
+                                <option value="Casual">Casual Leave</option>
+                                <option value="Sick">Sick Leave</option>
+                                <option value="Annual">Annual Leave</option>
+                            </select>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label fw-bold">Start Date</label>
+                                <input asp-for="StartDate" type="date" id="startDate" class="form-control" required />
+                            </div>
+                            <div class="col">
+                                <label class="form-label fw-bold">End Date</label>
+                                <input asp-for="EndDate" type="date" id="endDate" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Reason for Leave</label>
+                            <textarea asp-for="Reason" class="form-control" rows="4" placeholder="Briefly explain your reason..."></textarea>
+                            <span asp-validation-for="Reason" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm">Submit Application</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Back to My History</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // TechNova Creative Touch: Real-time Date Validation
+        const startInput = document.getElementById('startDate');
+        const endInput = document.getElementById('endDate');
+
+        // 1. Prevent selecting past dates for Start Date
+        const today = new Date().toISOString().split('T')[0];
+        startInput.setAttribute('min', today);
+
+        // 2. When Start Date changes, update the minimum allowed End Date
+        startInput.addEventListener('change', function () {
+            if (startInput.value) {
+                endInput.setAttribute('min', startInput.value);
+                // If current end date is now before start date, clear it
+                if (endInput.value && endInput.value < startInput.value) {
+                    endInput.value = startInput.value;
+                }
+            }
+        });
+
+        // 3. Final form submission check
+        document.getElementById('leaveForm').onsubmit = function() {
+            if (endInput.value < startInput.value) {
+                alert("Error: End Date cannot be earlier than Start Date.");
+                return false;
+            }
+            return true;
+        };
+    </script>
+}

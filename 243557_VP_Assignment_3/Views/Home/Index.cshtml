@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary">TechNova Leave Management</h1>
+        <p class="lead text-muted">Efficiently managing employee productivity and well-being.</p>
+    </div>
+
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <div class="row justify-content-center">
+            <div class="col-md-6 text-center shadow p-5 bg-white rounded">
+                <h3>Welcome to the Portal</h3>
+                <p>Please log in to manage your leaves or employee records.</p>
+                <a class="btn btn-primary btn-lg" asp-area="Identity" asp-page="/Account/Login">Login to Dashboard</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="col-md-4">
+                    <div class="card bg-primary text-white shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Employees</h5>
+                            <h2 class="display-5">@ViewBag.TotalEmployees</h2>
+                            <a asp-controller="Employees" asp-action="Index" class="text-white text-decoration-none small">View All &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-dark shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">Pending Requests</h5>
+                            <h2 class="display-5">@ViewBag.PendingLeaves</h2>
+                            <a asp-controller="LeaveRequests" asp-action="Index" class="text-dark text-decoration-none small">Process Now &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-success text-white shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">System Status</h5>
+                            <h2 class="display-5">Active</h2>
+                            <p class="small mb-0">Server: Healthy</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="col-md-6">
+                    <div class="card border-start border-primary border-5 shadow">
+                        <div class="card-body">
+                            <h4>Welcome Back, @ViewBag.EmployeeName!</h4>
+                            <p>You have <strong>@ViewBag.MyPending</strong> leave requests awaiting approval.</p>
+                            <a asp-controller="LeaveRequests" asp-action="Index" class="btn btn-outline-primary">Check History</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-info text-white shadow">
+                        <div class="card-body text-center">
+                            <h5>Quick Actions</h5>
+                            <a asp-controller="LeaveRequests" asp-action="Create" class="btn btn-light mt-2">Apply for New Leave</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
